@@ -133,7 +133,7 @@ TEXTOS = {
         "generar_n": "🎯 Generate combinations",
 
         # --- Comb display ---
-        "popover_criterio": "📊 Criteria?",
+        "popover_criterio": "📊 Criteria",
         "criterio_label": "**Criterion:** {crit}",
         "numeros": "Numbers",
         "estrellas": "Stars",
@@ -224,7 +224,7 @@ TEXTOS = {
         "generar_n": "🎯 Générer les combinaisons",
 
         # --- Comb display ---
-        "popover_criterio": "📊 Critère ?",
+        "popover_criterio": "📊 Critère",
         "criterio_label": "**Critère :** {crit}",
         "numeros": "Numéros",
         "estrellas": "Étoiles",
