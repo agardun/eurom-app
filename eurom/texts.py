@@ -43,7 +43,7 @@ TEXTOS = {
         "generar_n": "🎯 Generar combinaciones",
 
         # --- Comb display ---
-        "popover_criterio": "📊 ¿Criterio?",
+        "popover_criterio": "📊 Criterio",
         "criterio_label": "**Criterio:** {crit}",
         "numeros": "Números",
         "estrellas": "Estrellas",
