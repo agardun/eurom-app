@@ -20,9 +20,6 @@ st.markdown(
     div[data-testid="stSelectbox"] div[data-baseweb="select"] {
         font-size: 0.85rem !important;
     }
-    button[data-testid="stPopoverButton"] span {
-        font-size: 0.85rem !important;
-    }
     button[kind="secondary"] {
         background-color: #E8F5E9 !important;
         border-color: #81C784 !important;
@@ -32,6 +29,12 @@ st.markdown(
     button[kind="secondary"]:hover {
         background-color: #81C784 !important;
         border-color: #66BB6A !important;
+    }
+    header[data-testid="stHeader"] {
+        display: none !important;
+    }
+    div[data-testid="manage-app-button"] {
+        display: none !important;
     }
     </style>
     """,
