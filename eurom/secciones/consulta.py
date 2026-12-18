@@ -44,7 +44,8 @@ def _render_sorteos(sorteos):
         por_mes.setdefault(mes, []).append(s)
 
     for mes in sorted(por_mes.keys(), reverse=True):
-        with st.expander(t_format("mes_titulo", mes=mes, n=len(por_mes[mes]))):
+        st.markdown(f"**{t_format('mes_titulo', mes=mes, n=len(por_mes[mes]))}**")
+        with st.container():
             for s in por_mes[mes]:
                 _render_fila(s)
 
