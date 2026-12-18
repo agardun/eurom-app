@@ -20,16 +20,18 @@ st.markdown(
     div[data-testid="stSelectbox"] div[data-baseweb="select"] {
         font-size: 0.85rem !important;
     }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-st.markdown(
-    """
-    <style>
-    button[data-testid="stPopoverButton"] p {
+    button[data-testid="stPopoverButton"] span {
         font-size: 0.85rem !important;
+    }
+    button[kind="secondary"] {
+        background-color: #E8F5E9 !important;
+        border-color: #81C784 !important;
+        color: #1A3A5C !important;
+        font-weight: 600;
+    }
+    button[kind="secondary"]:hover {
+        background-color: #81C784 !important;
+        border-color: #66BB6A !important;
     }
     </style>
     """,
