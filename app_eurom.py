@@ -25,6 +25,17 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+st.markdown(
+    """
+    <style>
+    button[data-testid="stPopoverButton"] {
+        font-size: 0.85rem !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # --- Conexión y datos (cacheados) ---
 @st.cache_resource
 def _supabase():
