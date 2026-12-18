@@ -14,6 +14,17 @@ st.set_page_config(
     page_icon="🍀",
 )
 
+st.markdown(
+    """
+    <style>
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] {
+        font-size: 0.85rem !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # --- Conexión y datos (cacheados) ---
 @st.cache_resource
 def _supabase():
