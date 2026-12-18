@@ -1,0 +1,63 @@
+=== PROYECTO EUROM — CONTEXTO v1.0 ===
+Última actualización: 09/12/2026
+
+--- QUÉ ES ---
+App Streamlit para generar combinaciones de Euromillones con criterios estadísticos.
+Lee el histórico de sorteos de Supabase y ofrece 4 criterios: Hots, Colds, Equilibrado, Aleatorio.
+Los sorteos son aleatorios: los criterios son formas de elegir, no de predecir.
+
+--- STACK ---
+- Python 3.x, Streamlit, Supabase (PostgreSQL), python-dotenv.
+- Claves: publishable (app) / secret (update_db).
+- Credenciales en .env (local) o st.secrets (despliegue).
+- requirements.txt: supabase, streamlit, python-dotenv.
+
+--- ESTRUCTURA ---
+- app_eurom.py: orquestador (cabecera, generador, estadísticas, consulta).
+- carga_inicial.py / update_db.py: ETL (carga inicial y diaria).
+- eurom/db.py: conexión a Supabase y lecturas.
+- eurom/frecuencias.py: frecuencias y percentiles.
+- eurom/patrones.py: pares/ternas de afinidad (solo Hots).
+- eurom/posiciones.py: posición lexicográfica (sección estadísticas).
+- eurom/criterios/: 4 criterios (aleatorio, calientes, frios, equilibrado).
+- eurom/secciones/: cabecera, generador, comb_display, estadisticas, consulta.
+- eurom/secciones/__init__.py: separador_verde(degradado).
+- eurom/secciones/footer.py: render() con aviso de juego responsable, no afiliación,
+  copyright v1.0 y contacto (mailto:euromappcontacto@gmail.com).
+
+--- FUENTE DE DATOS ---
+- API: https://euromillions.api.pedromealha.dev (pedro-mealha/euromillions-api)
+- Endpoint: GET /v1/draws (acepta ?year=YYYY)
+- Rate limiting: devuelve 429 si se hacen demasiadas peticiones. Espaciar llamadas.
+- La API puede tener retrasos: los últimos sorteos (diciembre 2026) no están.
+- Carga inicial: carga_inicial.py (1995 sorteos).
+- Actualización: update_db.py (últimos 2 años, inserta solo lo nuevo).
+- Sorteos recientes que la API no tiene: inserción manual en Supabase (de momento).
+- Plan B si la API no se actualiza: scraping de loteriasyapuestas.es o CSV generado desde la API.
+
+--- DECISIONES CERRADAS ---
+- Frecuencias sobre todo el histórico.
+- Percentiles en escala 0-1.
+- Hots: par/terna de afinidad (sin filtro de frecuencia) + top 30% con filtro σ (1.5σ, relajación).
+- Colds: bottom 30% con filtro σ (1.5σ, relajación).
+- Siempre se genera combinación (fallback a top/bottom 30%).
+- UI: badges azul #2C5F8A, tarjetas 48×62, botones verdes, fondo #F3F0E7.
+- Título 🍀 EUROM + desplegable con info.
+- Consulta: por número o por rango de fechas.
+- app_eurom.py usa solo clave publishable; update_db.py usa clave secret.
+
+--- PENDIENTE ---
+- [ ] Mantener el Contexto.txt actualizado.
+- [ ] Despliegue en Streamlit Cloud (adaptar db.py a st.secrets).
+- [ ] backfill.py (huecos antiguos).
+- [ ] Valorar aviso de "juego responsable" al pie de la app.
+
+--- NOTAS OPERATIVAS ---
+- Parar Streamlit: Ctrl+C con la pestaña abierta.
+- Compilar: python -m py_compile archivo.py.
+- st.session_state para persistir datos entre reruns.
+- st.set_page_config(page_title="EUROM · Combinaciones", page_icon="🍀") en app_eurom.py,
+  primera llamada a Streamlit.
+- CSS de botones: button[kind="secondary"] afecta a Generar, Detalles y ¿Criterio?.
+- Fondo: .streamlit/config.toml con [theme] backgroundColor = "#F3F0E7".
+- st.popover: se cierra al hacer clic fuera. No hay cierre por mouseleave.

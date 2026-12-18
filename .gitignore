@@ -1,0 +1,25 @@
+# Entorno virtual de Python
+venv/
+
+# Secretos (claves de Supabase)
+.env
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Secretos de Streamlit (si algún día los usas)
+.streamlit/secrets.toml
+
+# Configuración local del editor
+.vscode/
+
+# Archivos del sistema operativo
+Thumbs.db
+desktop.ini
+github-recovery-codes.txt
+
+# Archivos varios
+*.lnk
+*.url
+log_*.txt
