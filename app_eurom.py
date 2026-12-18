@@ -29,7 +29,7 @@ st.markdown(
     """
     <style>
     button[data-testid="stPopoverButton"] {
-        font-size: 0.85rem !important;
+        font-size: 0.55rem !important;
     }
     </style>
     """,
