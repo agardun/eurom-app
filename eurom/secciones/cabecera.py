@@ -14,7 +14,7 @@ def render(sorteos):
     separador_verde(True)
 
     # --- Título + selector de idioma ---
-    col_titulo, col_idioma = st.columns([4, 0.58], vertical_alignment="center")
+    col_titulo, col_idioma = st.columns([3.5, 0.65], vertical_alignment="top")
 
     with col_titulo:
         st.title(t("titulo"))
@@ -29,7 +29,7 @@ def render(sorteos):
     
     with col_idioma:
 
-        st.markdown("<div style='height:6px;'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='padding-top:28px;'></div>", unsafe_allow_html=True)
         idioma = st.selectbox(
             "🌐",
             options=["es", "en", "fr"],
