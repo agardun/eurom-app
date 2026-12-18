@@ -144,6 +144,8 @@ def _render_combinaciones(criterios: list[str], total_sorteos: int) -> None:
             with col_just:
                 st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)
                 render_justificacion(justificacion, crit, total_sorteos)
+                
+    st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
 
 def render(sorteos, freq_nums, freq_estrs, perc_nums, perc_estrs):
     """Orquestador de la sección del generador."""
