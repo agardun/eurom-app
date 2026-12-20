@@ -84,7 +84,7 @@ def render(supabase):
                 col_desde, col_hasta, _ = st.columns([1, 1, 1])
                 with col_desde:
                     fecha_desde = st.date_input(
-                        t("desde"), 
+                        t("desde"),
                         value=hace_3_meses,
                         min_value=fecha_min_historico,   
                         max_value=hoy,                   
