@@ -9,16 +9,15 @@ from supabase import create_client
 load_dotenv()
 
 def _get_secreto(nombre: str) -> str:
-    """
-    Lee un secreto de st.secrets (Streamlit Cloud) o de os.getenv (.env local).
-    - En local: st.secrets no existe -> cae a os.getenv.
-    - En Streamlit Cloud: st.secrets existe -> lo usa.
-    """
+    """Lee un secreto de os.getenv (.env local) o de st.secrets (Streamlit Cloud)."""
+    valor = os.getenv(nombre, "")
+    if valor:
+        return valor
     try:
         import streamlit as st
         return st.secrets[nombre]
-    except (KeyError, FileNotFoundError, ImportError):
-        return os.getenv(nombre, "")
+    except Exception:
+        return ""
 
 def get_supabase():
     """Crea y devuelve un cliente de Supabase (solo lectura)."""

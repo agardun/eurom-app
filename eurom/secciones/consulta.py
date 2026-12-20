@@ -78,14 +78,25 @@ def render(supabase):
                 hoy = date.today()
                 hace_3_meses = hoy - timedelta(days=90)
 
+                # Primer sorteo de Euromillones en tu histórico (2004-02-13)
+                fecha_min_historico = date(2004, 2, 13)
+
                 col_desde, col_hasta, _ = st.columns([1, 1, 1])
                 with col_desde:
                     fecha_desde = st.date_input(
-                        t("desde"), value=hace_3_meses, key="fecha_desde",
+                        t("desde"), 
+                        value=hace_3_meses,
+                        min_value=fecha_min_historico,   
+                        max_value=hoy,                   
+                        key="fecha_desde",
                     )
                 with col_hasta:
                     fecha_hasta = st.date_input(
-                        t("hasta"), value=hoy, key="fecha_hasta",
+                        t("hasta"), 
+                        value=hoy, 
+                        min_value=fecha_min_historico,   
+                        max_value=hoy,                   
+                        key="fecha_hasta",
                     )
 
                 if st.button(t("consultar_btn"), key="btn_consultar_fechas"):
