@@ -10,7 +10,7 @@ from eurom.texts       import t
 
 # --- Configuración de página ---
 st.set_page_config(
-    page_title="EUROM | Generador de Combinaciones Euromillones",
+    page_title="EuroM | Generador de Combinaciones Euromillones",
     page_icon="🍀",
 )
 

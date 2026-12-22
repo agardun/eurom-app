@@ -17,7 +17,7 @@ EMOJIS = {
 TEXTOS = {
     "es": {
         # --- Cabecera ---
-        "titulo": "🍀 EUROM",
+        "titulo": "🍀 EuroM",
         "info_desplegable": "ℹ️ Cómo funciona la app",
         "historico_label": "📊 Histórico",
         "historico_formato": "{total} sorteos · {fecha_min} → {fecha_max}",
@@ -83,7 +83,7 @@ TEXTOS = {
         ),
 
         # --- Footer ---
-        "copyright": "🍀 © {year} EUROM · v1.0",
+        "copyright": "🍀 © {year} EuroM · v1.0",
         "contacto": "Contacto",
         
         # --- Criterios (nombre visible, sin emoji) ---
@@ -107,7 +107,7 @@ TEXTOS = {
 
     "en": {
         # --- Cabecera ---
-        "titulo": "🍀 EUROM",
+        "titulo": "🍀 EuroM",
         "info_desplegable": "ℹ️ How the app works",
         "historico_label": "📊 History",
         "historico_formato": "{total} draws · {fecha_min} → {fecha_max}",
@@ -174,7 +174,7 @@ TEXTOS = {
         ),
 
         # --- Footer ---
-        "copyright": "🍀 © {year} EUROM · v1.0",
+        "copyright": "🍀 © {year} EuroM · v1.0",
         "contacto": "Contact",
 
         # --- Criterios ---
@@ -198,7 +198,7 @@ TEXTOS = {
 
     "fr": {
         # --- Cabecera ---
-        "titulo": "🍀 EUROM",
+        "titulo": "🍀 EuroM",
         "info_desplegable": "ℹ️ Comment fonctionne l'application",
         "historico_label": "📊 Historique",
         "historico_formato": "{total} tirages · {fecha_min} → {fecha_max}",
@@ -265,7 +265,7 @@ TEXTOS = {
         ),
 
         # --- Footer ---
-        "copyright": "🍀 © {year} EUROM · v1.0",
+        "copyright": "🍀 © {year} EuroM · v1.0",
         "contacto": "Contact",
 
         # --- Criterios ---
