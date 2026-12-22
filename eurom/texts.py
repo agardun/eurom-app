@@ -17,7 +17,7 @@ EMOJIS = {
 TEXTOS = {
     "es": {
         # --- Cabecera ---
-        "titulo": "🍀 EuroM",
+        "titulo": "🍀 EuroMillones",
         "info_desplegable": "ℹ️ Cómo funciona la app",
         "historico_label": "📊 Histórico",
         "historico_formato": "{total} sorteos · {fecha_min} → {fecha_max}",
@@ -83,7 +83,7 @@ TEXTOS = {
         ),
 
         # --- Footer ---
-        "copyright": "🍀 © {year} EuroM · v1.0",
+        "copyright": "🍀 © {year} EuroMillones · v1.0",
         "contacto": "Contacto",
         
         # --- Criterios (nombre visible, sin emoji) ---
