@@ -33,7 +33,7 @@ TEXTOS = {
         "n_combs_label": "**🔢 Nº combinaciones**",
         "n_combs_help": "Número de combinaciones a generar (1-6)",
         "descripcion_app": (
-            "Genera combinaciones de Euromillones con criterios estadísticos. <br>"
+            "Genera combinaciones de EuroMillones con criterios estadísticos. <br>"
             "Los sorteos son aleatorios: ninguna combinación garantiza premios. <br><br>"
         ),
 
@@ -107,7 +107,7 @@ TEXTOS = {
 
     "en": {
         # --- Cabecera ---
-        "titulo": "🍀 EuroM",
+        "titulo": "🍀 EuroMillions",
         "info_desplegable": "ℹ️ How the app works",
         "historico_label": "📊 History",
         "historico_formato": "{total} draws · {fecha_min} → {fecha_max}",
@@ -174,7 +174,7 @@ TEXTOS = {
         ),
 
         # --- Footer ---
-        "copyright": "🍀 © {year} EuroM · v1.0",
+        "copyright": "🍀 © {year} EuroMillions · v1.0",
         "contacto": "Contact",
 
         # --- Criterios ---
@@ -198,7 +198,7 @@ TEXTOS = {
 
     "fr": {
         # --- Cabecera ---
-        "titulo": "🍀 EuroM",
+        "titulo": "🍀 EuroMillions",
         "info_desplegable": "ℹ️ Comment fonctionne l'application",
         "historico_label": "📊 Historique",
         "historico_formato": "{total} tirages · {fecha_min} → {fecha_max}",
@@ -265,7 +265,7 @@ TEXTOS = {
         ),
 
         # --- Footer ---
-        "copyright": "🍀 © {year} EuroM · v1.0",
+        "copyright": "🍀 © {year} EuroMillions · v1.0",
         "contacto": "Contact",
 
         # --- Criterios ---
