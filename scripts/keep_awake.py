@@ -105,16 +105,6 @@ def attempt_wake(page) -> None:
     if has_error_page(page):
         raise RuntimeError("La app muestra una página de error")
 
-    # --- Diagnóstico: volcar título, URL y un fragmento del HTML ---
-    try:
-        print(f"  [DEBUG] URL actual: {page.url}")
-        print(f"  [DEBUG] Título: {page.title()}")
-        html = page.content()
-        print(f"  [DEBUG] HTML (primeros 1500 chars):\n{html[:1500]}")
-    except Exception as e:
-        print(f"  [DEBUG] No se pudo volcar diagnóstico: {e}")
-    # ---------------------------------------------------------------
-
     if not is_streamlit_running(page):
         raise RuntimeError("La app no parece haber montado el contenedor de Streamlit")
 
