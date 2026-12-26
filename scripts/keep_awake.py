@@ -38,12 +38,30 @@ ERROR_MARKERS = [
 ]
 
 def is_streamlit_running(page) -> bool:
-    """Heurística: la app está operativa si aparece el contenedor de Streamlit."""
-    try:
-        page.wait_for_selector("[data-testid='stAppViewContainer']", timeout=10_000)
-        return True
-    except PWTimeout:
-        return False
+    """Heurística robusta: varios selectores + texto de la app como fallback."""
+    selectors = [
+        "[data-testid='stApp']",
+        "[data-testid='stAppViewContainer']",
+        "[data-testid='stMain']",
+        "section.main",
+        ".stApp",
+    ]
+    for sel in selectors:
+        try:
+            page.wait_for_selector(sel, timeout=3_000)
+            return True
+        except PWTimeout:
+            continue
+
+    fallback_texts = ["EUROM", "Combinaciones"]
+    for text in fallback_texts:
+        try:
+            page.get_by_text(text, exact=False).first.wait_for(timeout=3_000)
+            return True
+        except PWTimeout:
+            continue
+
+    return False
 
 def detect_sleep_screen(page) -> bool:
     """Devuelve True si aparece la pantalla de suspensión de Streamlit."""
